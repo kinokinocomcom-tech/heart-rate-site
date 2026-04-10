@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>心拍数ツール</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background: #111;
+      color: #fff;
+      padding: 20px;
+    }
+    input, button {
+      padding: 12px;
+      font-size: 16px;
+      margin: 10px;
+      border-radius: 10px;
+      border: none;
+      width: 80%;
+      max-width: 300px;
+    }
+    button {
+      background: #00c853;
+      color: white;
+    }
+    .card {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 15px;
+      background: #222;
+    }
+  </style>
+</head>
+<body>
+
+<h1>心拍数ツール</h1>
+
+<input type="number" id="age" placeholder="年齢を入力">
+<br>
+<input type="number" id="hr" placeholder="現在の心拍数">
+<br>
+<button onclick="calc()">計算する</button>
+
+<div class="card" id="result"></div>
+
+<script>
+function calc() {
+  const age = document.getElementById("age").value;
+  const hr = document.getElementById("hr").value;
+
+  if(!age || !hr){
+    alert("入力してください");
+    return;
+  }
+
+  const maxHR = 220 - age;
+  const ratio = hr / maxHR;
+
+  let zone = "";
+  let color = "";
+
+  if(ratio < 0.6){
+    zone = "ウォームアップ";
+    color = "blue";
+  } else if(ratio < 0.7){
+    zone = "脂肪燃焼";
+    color = "green";
+  } else if(ratio < 0.85){
+    zone = "有酸素";
+    color = "orange";
+  } else {
+    zone = "追い込み";
+    color = "red";
+  }
+
+  document.getElementById("result").innerHTML = `
+    最大心拍数: ${maxHR} bpm<br><br>
+    今のゾーン: <span style="color:${color}; font-size:22px;">${zone}</span>
+  `;
+}
+</script>
+
+</body>
+</html>
